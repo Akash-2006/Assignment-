@@ -1,0 +1,32 @@
+﻿# cryptographic operations
+# microservice-with-docker-24A95A0516
+
+# PKI + TOTP 2FA Microservice
+```
+
+
+6. Wait 70+ seconds and inspect cron output:
+```bash
+docker exec -it <container> cat /cron/last_code.txt
+```
+
+
+
+
+## Files included in this skeleton
+- `app/main.py` - FastAPI app with three endpoints
+- `app/crypto.py` - RSA/TOTP helper functions
+- `scripts/generate_keys.py` - generate 4096-bit RSA key pair (PEM)
+- `scripts/request_seed.py` - call instructor API to fetch encrypted seed and save to `encrypted_seed.txt`
+- `scripts/log_2fa_cron.py` - cron script to write TOTP code to `/cron/last_code.txt`
+- `cron/2fa-cron` - cron config (LF line endings)
+- `Dockerfile` - multi-stage builder/runtime image, cron installed, TZ=UTC
+- `docker-compose.yml` - volumes for `/data` and `/cron`, mounts keys read-only
+- `entrypoint.sh` - starts cron and uvicorn
+
+
+
+
+Please open the code files in the canvas editor and modify the placeholders (STUDENT_ID, repo URL) before use.
+```
+```
